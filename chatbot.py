@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 import streamlit as st
-from langchain_ollama import ChatOllama
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
@@ -20,9 +20,9 @@ for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-llm = ChatOllama(
-    model="gemma3:latest",
-    temperature=0.0,
+llm = ChatGoogleGenerativeAI(
+   model="gemini-3-flash-preview",
+    temperature=0.7,
 )
 
 user_prompt = st.chat_input("ask Chatbot....")
@@ -38,7 +38,7 @@ if user_prompt:
     ]
 
     response = llm.invoke(message)
-    assistant_response = response.content
+    assistant_response = response.content[0]["text"].replace("\\n","\n")
     st.session_state.chat_history.append({"role":"assistant","content":assistant_response})
 
     with st.chat_message("assistant"):
